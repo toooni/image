@@ -127,8 +127,6 @@ const providerSetup: Partial<Record<ImageProviderName, ProviderSetup>> = {
   netlifyImageCdn: netlifySetup,
   netlifyLargeMedia: netlifySetup,
 
-  // Expose `baseURL` in public runtime config so that it can be overridden at
-  // runtime with the `NUXT_PUBLIC_IMAGE_TWICPICS_BASE_URL` environment variable
   twicpics(_providerOptions, _moduleOptions, nuxt: Nuxt) {
     nuxt.options.runtimeConfig.public.image = defu(nuxt.options.runtimeConfig.public.image as Record<string, unknown> | undefined, {
       twicpics: { baseURL: '' },
