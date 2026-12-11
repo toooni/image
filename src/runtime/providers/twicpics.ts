@@ -60,7 +60,11 @@ interface TwicpicsOptions {
 }
 
 export default defineProvider<TwicpicsOptions>({
-  getImage: (src, { modifiers, baseURL = '/' }) => {
+  getImage: (src, { modifiers, baseURL }, ctx) => {
+    // runtime config (`NUXT_PUBLIC_IMAGE_TWICPICS_BASE_URL`) takes precedence over build-time options
+    const runtimeConfig = ctx.options.runtimeConfig?.public?.image as { twicpics?: { baseURL?: string } } | undefined
+    baseURL = runtimeConfig?.twicpics?.baseURL || baseURL || '/'
+
     const { width, height, fit, ...providerModifiers } = modifiers
 
     let w = width
